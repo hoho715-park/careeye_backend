@@ -21,9 +21,22 @@ public class SeniorController {
         return "Senior registered successfully!";
     }
 
-    // 🔥 로그인한 사용자의 모든 시니어 조회
     @GetMapping("/list/{userId}")
     public List<Senior> getSeniorList(@PathVariable Long userId) {
         return seniorService.getSeniorList(userId);
+    }
+
+    @DeleteMapping("/delete/{seniorId}")
+    public String deleteSenior(@PathVariable String seniorId) {
+        seniorService.deleteSenior(seniorId);
+        return "삭제 완료";
+    }
+
+    @PutMapping("/update/{seniorId}")
+    public Senior updateSenior(
+            @PathVariable String seniorId,
+            @RequestBody Senior updatedSenior
+    ) {
+        return seniorService.updateSenior(seniorId, updatedSenior);
     }
 }

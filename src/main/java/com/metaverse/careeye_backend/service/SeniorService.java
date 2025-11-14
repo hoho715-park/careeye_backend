@@ -18,6 +18,9 @@ public class SeniorService {
     private final SeniorRepository seniorRepository;
     private final UserRepository userRepository;
 
+    /* =====================================
+        🔵 1. 시니어 등록
+    ===================================== */
     public void register(SeniorRegisterDto dto) {
 
         User user = userRepository.findById(dto.getUserId())
@@ -37,8 +40,39 @@ public class SeniorService {
         seniorRepository.save(senior);
     }
 
-    // 🔥 userId 기반 전체 조회
+    /* =====================================
+        🔵 2. 시니어 전체 조회 (사용자 기반)
+    ===================================== */
     public List<Senior> getSeniorList(Long userId) {
         return seniorRepository.findByUserUserId(userId);
+    }
+
+    /* =====================================
+        🟡 3. 시니어 삭제
+    ===================================== */
+    public void deleteSenior(String seniorId) {
+        if (!seniorRepository.existsById(seniorId)) {
+            throw new IllegalArgumentException("존재하지 않는 시니어 ID입니다.");
+        }
+        seniorRepository.deleteById(seniorId);
+    }
+
+    /* =====================================
+        🟢 4. 시니어 수정
+    ===================================== */
+    public Senior updateSenior(String seniorId, Senior updated) {
+
+        Senior senior = seniorRepository.findById(seniorId)
+                .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 시니어 ID입니다."));
+
+        // 값 업데이트
+        senior.setSeniorName(updated.getSeniorName());
+        senior.setHospitalId(updated.getHospitalId());
+        senior.setRoomNumber(updated.getRoomNumber());
+        senior.setSeniorBirth(updated.getSeniorBirth());
+        senior.setSeniorGender(updated.getSeniorGender());
+        senior.setSpecialNote(updated.getSpecialNote());
+
+        return seniorRepository.save(senior);
     }
 }
