@@ -18,7 +18,6 @@ public class SeniorService {
     private final SeniorRepository seniorRepository;
     private final UserRepository userRepository;
 
-    // ⭐ 시니어 등록
     public void register(SeniorRegisterDto dto) {
 
         User user = userRepository.findById(dto.getUserId())
@@ -38,12 +37,8 @@ public class SeniorService {
         seniorRepository.save(senior);
     }
 
-    // ⭐ 사용자별 시니어 전체 조회
+    // 🔥 userId 기반 전체 조회
     public List<Senior> getSeniorList(Long userId) {
-
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new IllegalArgumentException("사용자를 찾을 수 없습니다."));
-
-        return seniorRepository.findByUser(user);
+        return seniorRepository.findByUserUserId(userId);
     }
 }

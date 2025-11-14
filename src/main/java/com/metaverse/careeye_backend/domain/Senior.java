@@ -1,5 +1,7 @@
 package com.metaverse.careeye_backend.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -11,11 +13,12 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Senior {
 
     @Id
     @Column(name = "senior_id")
-    private String seniorId;  // PK 직접 입력
+    private String seniorId;
 
     @Column(name = "hospital_id")
     private String hospitalId;
@@ -37,5 +40,6 @@ public class Senior {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
+    @JsonIgnore   // ★ 직렬화 문제 해결 핵심
     private User user;
 }

@@ -14,5 +14,5 @@ public class SeniorRegisterDto {
     private String birthDate;
     private String gender;
     private String notes;
-    private Long userId;   // 프론트에서 보내야 함!
+    private Long userId;
 }

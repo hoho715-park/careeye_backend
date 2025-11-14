@@ -15,14 +15,13 @@ public class SeniorController {
 
     private final SeniorService seniorService;
 
-    // 등록
     @PostMapping("/register")
     public String register(@RequestBody SeniorRegisterDto dto) {
         seniorService.register(dto);
         return "Senior registered successfully!";
     }
 
-    // ⭐ 조회 API 추가
+    // 🔥 로그인한 사용자의 모든 시니어 조회
     @GetMapping("/list/{userId}")
     public List<Senior> getSeniorList(@PathVariable Long userId) {
         return seniorService.getSeniorList(userId);
